@@ -376,7 +376,7 @@ mod cairo_tests {
             tooth_width: Length::new::<millimeter>(10.0),
             air_gap_radius: Length::new::<millimeter>(37.5),
             yoke_radius: Length::new::<millimeter>(50.0),
-            slots: 12,
+            slots: 12.try_into().expect("not zero"),
             opening_width: Length::new::<millimeter>(9.6),
             side_height: Length::new::<millimeter>(19.0),
             bottom_height: Length::new::<millimeter>(0.0),

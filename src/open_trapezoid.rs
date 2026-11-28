@@ -10,6 +10,7 @@ use rayon::prelude::*;
 use std::{
     borrow::Cow,
     f64::consts::{FRAC_PI_2, TAU},
+    num::NonZeroU16,
 };
 use stem_material::prelude::*;
 
@@ -1327,7 +1328,7 @@ let builder = OpenTrapezoidFromToothWidthRotBuilder {
     tooth_width: Length::new::<millimeter>(6.0),
     air_gap_radius: Length::new::<millimeter>(50.0),
     yoke_radius: Length::new::<millimeter>(80.0),
-    slots: 36,
+    slots: 36.try_into().expect("not zero"),
     opening_width: Length::new::<millimeter>(7.0),
     side_height: Length::new::<millimeter>(13.75),
     bottom_height: Length::new::<millimeter>(2.0),
@@ -1378,7 +1379,7 @@ pub struct OpenTrapezoidFromToothWidthRotBuilder {
     )]
     pub yoke_radius: Length,
     /// Number of slots. The slot angle is calculated as `2 * PI / slots`.
-    pub slots: u16,
+    pub slots: NonZeroU16,
     /// Width of the slot opening. Must be positive (`opening_width > 0 m`).
     #[cfg_attr(
         feature = "serde",
@@ -1466,12 +1467,12 @@ impl TryFrom<OpenTrapezoidFromToothWidthRotBuilder> for OpenTrapezoidSlot {
             tooth_width,
             air_gap_radius,
             yoke_radius,
-            builder.slots,
+            builder.slots.get(),
             side_height,
             builder.opening_width,
             builder.opening_height,
         );
-        let slot_angle = TAU / builder.slots as f64;
+        let slot_angle = TAU / builder.slots.get() as f64;
 
         return OpenTrapezoidSlotAngleBuilder {
             bottom_width,
