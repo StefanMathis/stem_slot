@@ -7,7 +7,6 @@ struct documentation for more.
 
 use compare_variables::{Comparison, ComparisonOperator, ComparisonValue, compare_variables};
 use planar_geo::prelude::*;
-use rayon::prelude::*;
 use std::{
     borrow::Cow,
     f64::consts::{FRAC_PI_2, PI, TAU},
@@ -789,12 +788,12 @@ impl TryFrom<SemiTrapezoidWidthsAndHeightsBuilder> for SemiTrapezoidSlot {
         let outline = if is_open {
             // Assert that the outline does not intersect itself
             if let Some(intersection) = left_outline_half
-                .intersections_polysegment_par(&left_outline_half)
-                .find_map_any(|v| Some(v))
+                .intersections_polysegment(&left_outline_half)
+                .find_map(|v| Some(v))
             {
                 return Err(crate::error::Error::OutlineIntersection {
                     intersection,
-                    outline: left_outline_half,
+                    outline: left_outline_half.clone(),
                 });
             }
             left_outline_half
@@ -803,12 +802,12 @@ impl TryFrom<SemiTrapezoidWidthsAndHeightsBuilder> for SemiTrapezoidSlot {
 
             // Assert that the contour does not intersect itself
             if let Some(intersection) = contour
-                .intersections_contour_par(&contour)
-                .find_map_any(|v| Some(v))
+                .intersections_contour(&contour)
+                .find_map(|v| Some(v))
             {
                 return Err(crate::error::Error::OutlineIntersection {
                     intersection,
-                    outline: contour.into(),
+                    outline: contour.clone().into(),
                 });
             }
             contour.into()

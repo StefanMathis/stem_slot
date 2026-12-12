@@ -2241,12 +2241,11 @@ impl CurrentDisplacementCalculator {
 fn width_at(h: Length, polysegment: &Polysegment) -> Length {
     let parallel_line = Line::from_point_angle([0.0, h.get::<meter>()], 0.0);
     let (min, max) = polysegment
-        .intersections_line_par(&parallel_line)
+        .intersections_line(&parallel_line)
         .map(|i| (i.point[0], i.point[0]))
-        .reduce(
-            || (f64::MAX, f64::MIN),
-            |(min1, max1), (min2, max2)| (min1.min(min2), max1.max(max2)),
-        );
+        .fold((f64::MAX, f64::MIN), |(min1, max1), (min2, max2)| {
+            (min1.min(min2), max1.max(max2))
+        });
 
     if min == f64::MAX || max == f64::MIN {
         return Length::new::<meter>(0.0);

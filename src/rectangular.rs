@@ -6,8 +6,6 @@ struct documentation for more.
 
 use std::borrow::Cow;
 
-use rayon::prelude::*;
-
 use planar_geo::prelude::*;
 
 use compare_variables::compare_variables;
@@ -196,12 +194,12 @@ impl RectangularSlot {
 
         // Assert that the outline does not intersect itself
         if let Some(intersection) = outline
-            .intersections_polysegment_par(&outline)
-            .find_map_any(|v| Some(v))
+            .intersections_polysegment(&outline)
+            .find_map(|v| Some(v))
         {
             return Err(crate::error::Error::OutlineIntersection {
                 intersection,
-                outline,
+                outline: outline.clone(),
             });
         }
 
