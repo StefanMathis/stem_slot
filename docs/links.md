@@ -1,3 +1,5 @@
+![][stem_logo.svg]
+
 stem_slot
 =========
 
@@ -22,9 +24,11 @@ modify the components. -->
 [![Documentation](https://docs.rs/stem_slot/badge.svg)](https://docs.rs/stem_slot)
 [![CI](https://github.com/StefanMathis/stem_slot/actions/workflows/ci.yml/badge.svg)](https://github.com/StefanMathis/stem_slot/actions/workflows/ci.yml)
 
-Slot definition for stem – a Simulation Toolbox for Electric Motors. The
+Slot definition for stem – a Simulation Toolbox for Electric Machines. The
 [stem book](https://stefanmathis.github.io/stem_book/) provides a comprehensive
 guide to the framework, while this crate's documentation describes its API.
 
 The full API documentation is available at <https://docs.rs/stem_slot/{{VERSION}}/stem_slot>.
 
+
+[stem_logo.svg]: https://raw.githubusercontent.com/StefanMathis/stem_material/refs/heads/main/docs/img/stem_logo.svg

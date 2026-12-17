@@ -1,3 +1,6 @@
+![][stem_logo.svg]
+
+
 stem_slot
 =========
 
@@ -22,12 +25,14 @@ modify the components. -->
 [![Documentation](https://docs.rs/stem_slot/badge.svg)](https://docs.rs/stem_slot)
 [![CI](https://github.com/StefanMathis/stem_slot/actions/workflows/ci.yml/badge.svg)](https://github.com/StefanMathis/stem_slot/actions/workflows/ci.yml)
 
-Slot definition for stem – a Simulation Toolbox for Electric Motors. The
+Slot definition for stem – a Simulation Toolbox for Electric Machines. The
 [stem book](https://stefanmathis.github.io/stem_book/) provides a comprehensive
 guide to the framework, while this crate's documentation describes its API.
 
 The full API documentation is available at <https://docs.rs/stem_slot/0.5.2/stem_slot>.
 
+
+[stem_logo.svg]: https://raw.githubusercontent.com/StefanMathis/stem_material/refs/heads/main/docs/img/stem_logo.svg
 > **Feedback welcome!**  
 > Found a bug, missing docs, or have a feature request?  
 > Please open an issue on [GitHub](https://github.com/StefanMathis/stem_slot.git).
@@ -53,7 +58,7 @@ mutual inductance etc.
 The [Physical property calculation](#physical-property-calculation) section
 discusses these features in-depth.
 
-This crate is part of the stem (Simulation Toolbox for Electric Motors)
+This crate is part of the stem (Simulation Toolbox for Electric Machines)
 framework, where those properites are used in higher-level crates to calculate
 the operational behaviour of a motor. See the
 [stem book](https://stefanmathis.github.io/stem_book/) for an introduction.

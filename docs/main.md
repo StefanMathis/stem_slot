@@ -23,7 +23,7 @@ mutual inductance etc.
 The [Physical property calculation](#physical-property-calculation) section
 discusses these features in-depth.
 
-This crate is part of the stem (Simulation Toolbox for Electric Motors)
+This crate is part of the stem (Simulation Toolbox for Electric Machines)
 framework, where those properites are used in higher-level crates to calculate
 the operational behaviour of a motor. See the
 [stem book](https://stefanmathis.github.io/stem_book/) for an introduction.

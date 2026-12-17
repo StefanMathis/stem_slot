@@ -2,7 +2,7 @@
 name = "stem_slot"
 version = "0.5.2"
 edition = "2024"
-description = "Slot definition for stem - a Simulation Toolbox for Electric Motors."
+description = "Slot definition for stem - a Simulation Toolbox for Electric Machines."
 readme = "README.md"
 license  = "MIT OR Apache-2.0"
 repository = "https://github.com/StefanMathis/stem_slot.git"
