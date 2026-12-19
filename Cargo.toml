@@ -1,6 +1,6 @@
 [package]
 name = "stem_slot"
-version = "0.5.2"
+version = "0.5.3"
 edition = "2024"
 description = "Slot definition for stem - a Simulation Toolbox for Electric Machines."
 readme = "README.md"
@@ -15,7 +15,7 @@ compare_variables = { version = "0.3.0", features = ["proc_macro"] }
 gauss-quad = "0.3"
 akima_spline = "0.1.7"
 planar_geo = { version = "0.7.1" }
-stem_material = { version = "0.5.0" } 
+stem_material = { version = "0.5.1" }
 cart_lin = "0.2.1"
 num = "0.4.0"
 rayon = "1.5"
